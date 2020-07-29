@@ -16,7 +16,7 @@ Self-link: {SelfLink} +
 Editor: {Editor}, {Email}
 ====
 
-==== Specification for ID Match API 1.1
+==== Specification for ID Match API
 
-link:https://github.internet2.edu/api-schema/idMatchApi[ID Match API Specification 1.1]
+link:https://github.internet2.edu/api-schema/idMatchApi/idMatchApi.yml[ID Match API Specification 1.1]
 
