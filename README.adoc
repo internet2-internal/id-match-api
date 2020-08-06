@@ -1,4 +1,4 @@
-# idMatchApi
+# id-match-api
 = Internet2, InCommon Trusted Access Platform and Spherical Cow Group
 
 :Email:     hazelton@internet2.edu
