@@ -10,8 +10,7 @@
 
 [INFO]
 ====
-Revision: {Revision} +
-{Date} +
+Revision: {Revision}, ({Date}) +
 Self-link: {SelfLink} +
 Editor: {Editor}, {Email}
 ====
