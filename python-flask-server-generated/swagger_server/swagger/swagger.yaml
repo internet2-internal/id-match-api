@@ -1,0 +1,340 @@
+openapi: 3.0.0
+info:
+  title: ID Match API
+  description: ID Match API Specification from Internet2 Trust and Identity, and Spherical
+    Cow Group
+  version: 1.1.1
+servers:
+- url: https://virtserver.swaggerhub.com/I2/idMatch/1.0.0
+  description: SwaggerHub API Auto Mocking
+security:
+- accessCode:
+  - read
+  - write
+paths:
+  /sis:
+    get:
+      description: Returns a list of people
+      operationId: sis_get
+      parameters:
+      - name: limit
+        in: query
+        description: Limits the number of items on a page
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: Specifies the page number of the artists to be displayed
+        required: false
+        style: form
+        explode: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          description: Successfully returned a list of people
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/person'
+                x-content-type: application/json
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_400'
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+    post:
+      description: Get a reference ID for an SoR person
+      operationId: sis_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/person'
+        required: true
+      responses:
+        "200":
+          description: Found (or added) person record
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_400'
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+  /sis/{sorId}:
+    get:
+      description: Obtain information about an person from his or her sorId
+      operationId: sis_sor_id_get
+      parameters:
+      - name: sorId
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Successfully returned the requested person record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_200'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/inline_response_400'
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+  /example:
+    get:
+      summary: Server example operation
+      description: This is an example operation to show how security is applied to
+        the call.
+      operationId: example_get
+      responses:
+        "200":
+          description: OK
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+  /ping:
+    get:
+      summary: Server heartbeat operation
+      description: This operation shows how to override the global security defined
+        above, as we want to open it up for all users.
+      operationId: ping_get
+      responses:
+        "200":
+          description: OK
+      security: []
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+components:
+  schemas:
+    person:
+      required:
+      - sorId
+      type: object
+      properties:
+        sorId:
+          type: integer
+        dateOfBirth:
+          type: string
+        names:
+          type: array
+          items:
+            $ref: '#/components/schemas/person_names'
+        address:
+          type: array
+          items:
+            $ref: '#/components/schemas/person_address'
+        emailAddress:
+          type: array
+          items:
+            $ref: '#/components/schemas/person_emailAddress'
+        identifier:
+          type: array
+          items:
+            $ref: '#/components/schemas/person_identifier'
+        primaryAffiliation:
+          type: string
+        gender:
+          type: string
+        telephoneNumber:
+          type: array
+          items:
+            $ref: '#/components/schemas/person_telephoneNumber'
+      example:
+        identifier:
+        - id: id
+          type: type
+        - id: id
+          type: type
+        emailAddress:
+        - address: address
+          verified: verified
+          type: type
+        - address: address
+          verified: verified
+          type: type
+        names:
+        - given: given
+          type: type
+          family: family
+        - given: given
+          type: type
+          family: family
+        address:
+        - country: country
+          streetAddress: streetAddress
+          formatted: formatted
+          postalCode: postalCode
+          locality: locality
+          verified: verified
+          language: language
+          region: region
+          type: type
+          room: room
+        - country: country
+          streetAddress: streetAddress
+          formatted: formatted
+          postalCode: postalCode
+          locality: locality
+          verified: verified
+          language: language
+          region: region
+          type: type
+          room: room
+        telephoneNumber:
+        - number: number
+          type: type
+        - number: number
+          type: type
+        gender: gender
+        sorId: 0
+        dateOfBirth: dateOfBirth
+        primaryAffiliation: primaryAffiliation
+    inline_response_400:
+      type: object
+      properties:
+        message:
+          type: string
+    inline_response_200:
+      type: object
+      properties:
+        artist_name:
+          type: string
+        artist_genre:
+          type: string
+        albums_recorded:
+          type: integer
+      example:
+        artist_name: artist_name
+        albums_recorded: 0
+        artist_genre: artist_genre
+    person_names:
+      type: object
+      properties:
+        type:
+          type: string
+        given:
+          type: string
+        family:
+          type: string
+      example:
+        given: given
+        type: type
+        family: family
+    person_address:
+      type: object
+      properties:
+        country:
+          type: string
+        formatted:
+          type: string
+        language:
+          type: string
+        locality:
+          type: string
+        postalCode:
+          type: string
+        region:
+          type: string
+        room:
+          type: string
+        streetAddress:
+          type: string
+        type:
+          type: string
+        verified:
+          type: string
+      example:
+        country: country
+        streetAddress: streetAddress
+        formatted: formatted
+        postalCode: postalCode
+        locality: locality
+        verified: verified
+        language: language
+        region: region
+        type: type
+        room: room
+    person_emailAddress:
+      type: object
+      properties:
+        address:
+          type: string
+        type:
+          type: string
+        verified:
+          type: string
+      example:
+        address: address
+        verified: verified
+        type: type
+    person_identifier:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+      example:
+        id: id
+        type: type
+    person_telephoneNumber:
+      type: object
+      properties:
+        number:
+          type: string
+        type:
+          type: string
+      example:
+        number: number
+        type: type
+  responses:
+    "400Error":
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/inline_response_400'
+  parameters:
+    PageLimit:
+      name: limit
+      in: query
+      description: Limits the number of items on a page
+      required: false
+      style: form
+      explode: true
+      schema:
+        type: integer
+    PageOffset:
+      name: offset
+      in: query
+      description: Specifies the page number of the artists to be displayed
+      required: false
+      style: form
+      explode: true
+      schema:
+        type: integer
+  securitySchemes:
+    accessCode:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: http://example.com/oauth/auth
+          tokenUrl: http://example.com/oauth/token
+          scopes:
+            write: allows modifying resources
+            read: allows reading resources
+      x-tokenInfoFunc: swagger_server.controllers.authorization_controller.check_accessCode
+      x-scopeValidateFunc: swagger_server.controllers.authorization_controller.validate_scope_accessCode
+

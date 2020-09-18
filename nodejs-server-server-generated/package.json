@@ -1,0 +1,20 @@
+{
+  "name": "id-match-api",
+  "version": "1.1.1",
+  "description": "ID Match API Specification from Internet2 Trust and Identity, and Spherical Cow Group",
+  "main": "index.js",
+  "scripts": {
+	"prestart": "npm install",
+	"start": "node index.js"
+  },
+  "keywords": [
+    "swagger"
+  ],
+  "license": "Unlicense",
+  "private": true,
+  "dependencies": {
+    "connect": "^3.2.0",
+    "js-yaml": "^3.3.0",
+    "oas3-tools": "^2.0.2"
+  }
+}
