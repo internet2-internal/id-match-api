@@ -18,5 +18,5 @@ Editor: {Editor}, {Email}
 ==== Partial Specification for ID Match API
 
 link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/id-match-api.yml[YAML mapping of ID Match API Specification 1.1] +
-link:id-match-spec.adoc[ID Match API Specification 1.1]
+link:id-match-spec.adoc[ID Match API Specification 1.1] +
 link:https://spaces.at.internet2.edu/pages/viewpage.action?spaceKey=cifer&title=SOR-Registry+Strawman+ID+Match+API#SOR-RegistryStrawmanIDMatchAPI-Request.1[Original Draft]
