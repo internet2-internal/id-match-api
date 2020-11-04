@@ -1,12 +1,5 @@
 = ID Match API
 
-ifdef::env-github]
-
-:toc:
-:toc-placement!:
-
-endif::[]
-
 = About ID Match
 
 ID Match refers to the task of determining if a person presented by a system of record is already known to the Identity Management System.
