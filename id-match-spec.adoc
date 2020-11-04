@@ -1,6 +1,6 @@
 = ID Match API
 
-toc::[]
+:toc:
 :toclevels: 5
 
 = About ID Match
