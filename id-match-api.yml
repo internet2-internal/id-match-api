@@ -54,8 +54,6 @@ paths:
                   type: mobile
                   number: 8185551234
 
-              referenceId: M523441767
-
       responses:
         '201':
           description: Return new referenceId for a person new to ID Match
