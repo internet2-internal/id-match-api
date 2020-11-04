@@ -78,7 +78,6 @@ paths:
                     number: 8185551234
                 referenceId: M523441767
 
-
         '200':
           description: Return referenceId for a person known to ID Match
           content:
