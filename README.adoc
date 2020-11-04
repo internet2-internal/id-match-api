@@ -2,8 +2,8 @@
 = Internet2, InCommon Trusted Access Platform and Spherical Cow Group
 
 :Email:     hazelton@internet2.edu
-:Date:      2020-09-10
-:Revision:  03
+:Date:      2020-11-04
+:Revision:  04
 :SelfLink:  https://github.internet2.edu/api-schema/idMatchApi
 :Editor:    Keith Hazelton
 :Email:     hazelton@internet2.edu
@@ -17,4 +17,5 @@ Editor: {Editor}, {Email}
 
 ==== Partial Specification for ID Match API
 
-link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/idMatchApi.yml[ID Match API Specification 1.1]
+link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/id-match-api.yml[YAML mapping of ID Match API Specification 1.1]
+link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/id-match-spec.adoc[ID Match API Specification 1.1]
