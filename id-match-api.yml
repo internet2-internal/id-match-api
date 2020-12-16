@@ -133,6 +133,28 @@ paths:
                     number: 8185551234
                 referenceId: M523441767
 
+        '300':
+          description: Multiple Choices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/people'
+              example:
+                names:
+                  -
+                     type: official
+                     given: Pat
+                     family: Lee
+                dateOfBirth: "1983-03-18"
+                identifiers:
+                  -
+                    type: national
+                    identifier: 3B902AE12DF55196
+                telephoneNumbers:
+                  -
+                    type: mobile
+                    number: 8185551234
+                referenceId: M523441767
 
         '400':
           $ref: '#/components/responses/400Error'
