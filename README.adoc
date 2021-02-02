@@ -15,7 +15,7 @@ Self-link: {SelfLink} +
 Editor: {Editor}, {Email}
 ====
 
-![](../images/idMatchApiQR.png) 
+image::(../images/idMatchApiQR.png)[open relevant web pages]
 
 ==== Partial Specification for ID Match API
 
