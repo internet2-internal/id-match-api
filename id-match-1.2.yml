@@ -210,6 +210,19 @@ paths:
                           - type: mobile
                             number: '8185551234'
 
+        '202':
+          description: Accepted. Candidates sent for manual resolution
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  matchRequest:
+                    type: string
+                description: Optionally returns a matchRequest ID for this pending case
+              example:
+                matchRequest: 1009
+
         '400':
           $ref: '#/components/responses/400Error'
 
@@ -425,7 +438,7 @@ components:
                 type: string
               explanation:
                 type: string
-                description: optional; rationale for including this candidate              
+                description: optional; rationale for including this candidate
               attributes:
                 type: array
                 items:
