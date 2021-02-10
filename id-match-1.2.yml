@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 1.2.0
+  version: 1.2.2
   title: ID Match API
   description: ID Match API Specification from Internet2 Trust and Identity, and Spherical Cow Group
 
