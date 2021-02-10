@@ -10,7 +10,7 @@ security:
       - write
 servers:
   - url: https://virtserver.swaggerhub.com/I2/idMatch/v1
-    description: "SwaggerHub API Auto Mocking"
+    description: "SwaggerHub API Auto Mockup"
 
 paths:
   /people/{sorLabel}/{sorId}:
