@@ -20,5 +20,5 @@ Editor: {Editor}, {Email}
 
 link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/id-match-api.yml[YAML mapping of ID Match API Specification 1.2.2] +
 link:https://github.internet2.edu/api-schema/idMatchApi/blob/master/id-match-api.json[JSON mapping of ID Match API Specification 1.2.2] +
-link:id-match-spec.adoc[ID Match API Specification in asciidoc] +
-link:https://spaces.at.internet2.edu/display/cifer/SOR-Registry+Strawman+ID+Match+API[ID Match API Original Draft]
+link:https://spaces.at.internet2.edu/display/cifer/SOR-Registry+Strawman+ID+Match+API[ID Match API Original Draft] +
+link:id-match-spec.adoc[ID Match API Original Draft in asciidoc] +
