@@ -9,7 +9,7 @@ security:
       - read
       - write
 servers:
-  - url: https://virtserver.swaggerhub.com/I2/idMatch/v1
+  - url: https://virtserver.swaggerhub.com/I2/api/idMatch/v1
     description: "SwaggerHub API Auto Mocking"
 
 paths:
@@ -194,9 +194,9 @@ paths:
 
     put:
       tags:
-        - idMatch
-      summary: Request a Reference Identifier for an SOR Person
-      operationId: requestRefId
+        - idMatch Reconciliation
+      summary: Forced reconciliation (when presented with multiple candidates, this is the operation to specify which candidate to select)
+      operationId: forcedReconciliation
       parameters:
         - name: sorLabel
           in: path
@@ -215,49 +215,46 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/people'
+              $ref: '#/components/schemas/candidateMatches'
+
             example:
-              names:
-                -
-                  type: official
-                  given: Pat
-                  family: Lee
-              dateOfBirth: "1983-03-18"
-              identifiers:
-                -
-                  type: national
-                  identifier: 3B902AE12DF55196
-              telephoneNumbers:
-                -
-                  type: mobile
-                  number: 8185551234
+              matchRequest: '1009'
+              candidates:
+                - confidence: '85'
+                  referenceId: M219488003
+                  explanation: Family name exact match, given name initial match
+                  attributes:
+                    - sor: HRMS
+                      identifiers:
+                        - type: sor
+                          identifier: 089010023
+                        - type: network
+                          identifier: pl292
+                      names:
+                        - type: official
+                          given: Patricia
+                          family: Lee
+                      ou: Biomedical Informatics
+                    - sor: Alumni
+                      identifiers:
+                        - type: sor
+                          identifier: A330-200
+                        - type: network
+                          identifier: pl292
+                      names:
+                        - type: official
+                          given: Patricia
+                          family: Lee
+                      ou: Class of 1997
+                  identifiers:
+                    - type: network
+                      identifier: pl292
+                    - type: enterprise
+                      identifier: '905008772'
 
       responses:
-        '201':
-          description: Return new referenceId for a person new to ID Match
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/people'
-              example:
-                names:
-                  -
-                     type: official
-                     given: Pat
-                     family: Lee
-                dateOfBirth: "1983-03-18"
-                identifiers:
-                  -
-                    type: national
-                    identifier: 3B902AE12DF55196
-                telephoneNumbers:
-                  -
-                    type: mobile
-                    number: 8185551234
-                referenceId: M523441767
-
         '200':
-          description: Return referenceId for a person known to ID Match
+          description: Return referenceId for the person indicated in the reconciliation request
           content:
             application/json:
               schema:
@@ -279,10 +276,33 @@ paths:
                     number: 8185551234
                 referenceId: M523441767
 
+        '201':
+          description: Return referenceId for the new person specified in the reconciliation request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/people'
+              example:
+                names:
+                  -
+                     type: official
+                     given: Pat
+                     family: Lee
+                dateOfBirth: "1983-03-18"
+                identifiers:
+                  -
+                    type: national
+                    identifier: 3B902AE12DF55196
+                telephoneNumbers:
+                  -
+                    type: mobile
+                    number: 8185551234
+                referenceId: M523441767
 
         '400':
           $ref: '#/components/responses/400Error'
-
+        '409':
+          $ref: '#/components/responses/409Error'
   /ping:
     get:
       summary: Server heartbeat operation
@@ -447,4 +467,12 @@ components:
             properties:
               message:
                 type: string
-
+    409Error:
+      description: A forced reconciliation request is being attempted using out of date information
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
